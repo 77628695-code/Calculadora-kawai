@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora Kawaii 🌸</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe5f3 50%, #ffd9f0 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(255, 105, 180, 0.3);
+            max-width: 400px;
+            width: 100%;
+            position: relative;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            color: #ff69b4;
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(255, 105, 180, 0.2);
+        }
+
+        .kawaii-face {
+            font-size: 50px;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .display {
+            background: linear-gradient(135deg, #fff0f7 0%, #ffe8f3 100%);
+            border: 3px solid #ffb6d9;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: flex-end;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .display::before {
+            content: '✨';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 20px;
+            animation: sparkle 1.5s infinite;
+        }
+
+        .display::after {
+            content: '💕';
+            position: absolute;
+            bottom: 10px;
+            left: 10px;
+            font-size: 18px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.2); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .previous-operation {
+            font-size: 16px;
+            color: #ff69b4;
+            margin-bottom: 5px;
+            min-height: 20px;
+        }
+
+        .current-operation {
+            font-size: 32px;
+            color: #ff1493;
+            font-weight: bold;
+            min-height: 40px;
+            word-wrap: break-word;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+        }
+
+        button {
+            border: none;
+            border-radius: 15px;
+            padding: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        button:active::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .number {
+            background: linear-gradient(135deg, #fff0f7 0%, #ffe8f3 100%);
+            color: #ff1493;
+            border: 2px solid #ffb6d9;
+        }
+
+        .operator {
+            background: linear-gradient(135deg, #ffb6d9 0%, #ff8dc7 100%);
+            color: white;
+        }
+
+        .equals {
+            background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+            color: white;
+            grid-column: span 2;
+        }
+
+        .clear {
+            background: linear-gradient(135deg, #ffa6c9 0%, #ff85b8 100%);
+            color: white;
+        }
+
+        .delete {
+            background: linear-gradient(135deg, #ff9ec4 0%, #ff7bb3 100%);
+            color: white;
+        }
+
+        .decoration {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 24px;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .stars {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: starFall 3s infinite;
+        }
+
+        .star1 { top: 10%; left: 10%; animation-delay: 0s; }
+        .star2 { top: 20%; right: 15%; animation-delay: 1s; }
+        .star3 { bottom: 15%; left: 20%; animation-delay: 2s; }
+
+        @keyframes starFall {
+            0% { opacity: 0; transform: translateY(-20px); }
+            50% { opacity: 1; }
+            100% { opacity: 0; transform: translateY(20px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars star1">✨</div>
+    <div class="stars star2">🌟</div>
+    <div class="stars star3">⭐</div>
+
+    <div class="container">
+        <div class="header">
+            <div class="kawaii-face">( ◕‿◕ )</div>
+            <h1>Calculadora Kawaii 🌸</h1>
+        </div>
+
+        <div class="display">
+            <div class="previous-operation" id="previousOperation"></div>
+            <div class="current-operation" id="currentOperation">0</div>
+        </div>
+
+        <div class="buttons">
+            <button class="clear" onclick="clearAll()">AC</button>
+            <button class="delete" onclick="deleteLast()">DEL</button>
+            <button class="operator" onclick="appendOperator('/')">/</button>
+            <button class="operator" onclick="appendOperator('*')">×</button>
+
+            <button class="number" onclick="appendNumber('7')">7</button>
+            <button class="number" onclick="appendNumber('8')">8</button>
+            <button class="number" onclick="appendNumber('9')">9</button>
+            <button class="operator" onclick="appendOperator('-')">-</button>
+
+            <button class="number" onclick="appendNumber('4')">4</button>
+            <button class="number" onclick="appendNumber('5')">5</button>
+            <button class="number" onclick="appendNumber('6')">6</button>
+            <button class="operator" onclick="appendOperator('+')">+</button>
+
+            <button class="number" onclick="appendNumber('1')">1</button>
+            <button class="number" onclick="appendNumber('2')">2</button>
+            <button class="number" onclick="appendNumber('3')">3</button>
+            <button class="equals" onclick="calculate()">=</button>
+
+            <button class="number" onclick="appendNumber('0')" style="grid-column: span 2;">0</button>
+            <button class="number" onclick="appendNumber('.')">.</button>
+        </div>
+
+        <div class="decoration">
+            🌸 💖 🎀 ✨ 🌈
+        </div>
+    </div>
+
+    <script>
+        let currentOperation = '0';
+        let previousOperation = '';
+        let operator = null;
+        let shouldResetScreen = false;
+
+        const currentOperationDisplay = document.getElementById('currentOperation');
+        const previousOperationDisplay = document.getElementById('previousOperation');
+
+        function updateDisplay() {
+            currentOperationDisplay.textContent = currentOperation;
+            if (previousOperation !== '') {
+                previousOperationDisplay.textContent = previousOperation + ' ' + (operator || '');
+            } else {
+                previousOperationDisplay.textContent = '';
+            }
+        }
+
+        function appendNumber(number) {
+            if (currentOperation === '0' || shouldResetScreen) {
+                currentOperation = number;
+                shouldResetScreen = false;
+            } else {
+                if (number === '.' && currentOperation.includes('.')) return;
+                currentOperation += number;
+            }
+            updateDisplay();
+        }
+
+        function appendOperator(op) {
+            if (operator !== null) calculate();
+            previousOperation = currentOperation;
+            operator = op;
+            shouldResetScreen = true;
+            updateDisplay();
+        }
+
+        function calculate() {
+            if (operator === null || shouldResetScreen) return;
+            
+            const prev = parseFloat(previousOperation);
+            const current = parseFloat(currentOperation);
+            
+            let result;
+            switch (operator) {
+                case '+':
+                    result = prev + current;
+                    break;
+                case '-':
+                    result = prev - current;
+                    break;
+                case '*':
+                    result = prev * current;
+                    break;
+                case '/':
+                    result = current !== 0 ? prev / current : 'Error';
+                    break;
+                default:
+                    return;
+            }
+            
+            currentOperation = result.toString();
+            operator = null;
+            previousOperation = '';
+            shouldResetScreen = true;
+            updateDisplay();
+        }
+
+        function clearAll() {
+            currentOperation = '0';
+            previousOperation = '';
+            operator = null;
+            shouldResetScreen = false;
+            updateDisplay();
+        }
+
+        function deleteLast() {
+            if (currentOperation.length > 1) {
+                currentOperation = currentOperation.slice(0, -1);
+            } else {
+                currentOperation = '0';
+            }
+            updateDisplay();
+        }
+
+        updateDisplay();
+    </script>
+</body>
+</html>
